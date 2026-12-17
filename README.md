@@ -28,10 +28,10 @@ Fork of the [CircuitMess ButterBot](https://github.com/CircuitMess/ButterBot-Fir
 
 ## What's new
 
-### Next (v7.2, not released yet – build from source)
+### v7.2 – sturdier, fairer idle routines
 - **Sturdier:** a single glitch on the line to the motor board no longer crashes the robot (it used to switch itself off); the error is logged and the motor board stops the motors on its own if commands keep failing.
 - The idle routines are picked by their real weights (the first one in the list used to get one extra chance).
-- Robot only – works with the [controller mod v7.1](https://github.com/nuit-dev/ButterBotCtrl-Firmware-Public/releases/tag/v7.1).
+- Robot only – works with the [controller mod v7.1](https://github.com/nuit-dev/ButterBotCtrl-Firmware-Public/releases/tag/v7.1). Upgrading from v7 or v7.1: only the app changed, flashing it alone at 0x10000 is enough.
 
 ### v7.1 – quieter talking, shorter toaster lines
 - **Talking is properly graded now.** Comments, object descriptions and greetings have their own timer, separate from driving and fidgeting: ACTIVITY CHILL talks every 2–5 hours (a few times a day), ACTIVE every 15–45 min, HYPER every 5–15 min, and TOASTER (TALKIE TOASTER voice) every 2–5 min. Talking to the robot (voice commands, menu items, driving it) no longer restarts that countdown; only a new ACTIVITY level does. Driving, fidgeting and the Vader breath keep the official pace (5–10 min, 1–5 min, 15–60 s); in TOASTER the fidget comes every 1–5 min.
@@ -163,7 +163,7 @@ python -m esptool -p <PORT> flash_id
 **Option A – one file** (`…-robot-full.bin`): simplest, but erases the robot's saved settings, owner face and IR codes (like a stock restore).
 
 ```shell
-python -m esptool --chip esp32s3 -p <PORT> -b 460800 --before default_reset --after no_reset write_flash 0 ButterBot-OVERKLOKING-v7.1-robot-full.bin
+python -m esptool --chip esp32s3 -p <PORT> -b 460800 --before default_reset --after no_reset write_flash 0 ButterBot-OVERKLOKING-v7.2-robot-full.bin
 ```
 
 **Option B – keep settings** (`…-robot-parts.zip`): unzip, then run in the unzipped folder:
