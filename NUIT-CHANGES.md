@@ -192,6 +192,15 @@ Custom OVERKLOKING mod by NUIT d.o.o. Must be flashed together with the matching
     (free, minimum, largest internal block).
   - `AudioFrontend::setSpeechPhrases`: a phrase whose phonemes MultiNet refuses is skipped and logged instead of
     `ESP_ERROR_CHECK` aborting on every listen; its id stays unused, so the other phrases keep their indexes.
+- v7.2 (in testing), robot only:
+  - `BaseBoard`: runtime I2C errors go through `BB_I2C_CHECK` (logged, no abort) instead of `ESP_ERROR_CHECK`; the base
+    board's 500 ms motor dead-man switch stops the motors if writes keep failing. Events are read in chunks of 8 (no
+    255-entry VLA on the 3 KB stack) with at most 16 rounds per tick. An ID mismatch no longer leaves `sem` and the timers
+    null. The motor early-return checks hold `regStateMutex`. Taken from the Exadon fork (commit dcd0bff).
+  - `IdleState::pickRandomRoutine`: `rand() % weightSum` with `<` (was `% (weightSum + 1)` with `<=`, which gave the first
+    usable routine one extra slot).
+  - Not taken from Exadon: deleting the stored bond on a failed pairing. ESP-IDF 5.5.3 already drops the bond from the
+    security database on any LE auth failure (`bta_dm_ble_smp_cback`), so the next attempt pairs fresh.
 
 ## Flashing the robot
 

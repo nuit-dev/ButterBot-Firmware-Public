@@ -309,7 +309,8 @@ RoutineFactory IdleState::pickRandomRoutine(bool talk) const{
 
 	if(weightSum == 0) return nullptr;
 
-	const size_t random = rand() % (weightSum + 1);
+	// rand() % (weightSum + 1) with <= gave the first usable routine one extra slot, skewing the weights
+	const size_t random = rand() % weightSum;
 
 	size_t sum = 0;
 	for(const RandomRoutineDef& routineDef : AnyPowerRandomRoutines){
@@ -319,7 +320,7 @@ RoutineFactory IdleState::pickRandomRoutine(bool talk) const{
 
 		sum += weightOf(routineDef);
 
-		if(random <= sum){
+		if(random < sum){
 			return routineDef.routine;
 		}
 	}
@@ -335,7 +336,7 @@ RoutineFactory IdleState::pickRandomRoutine(bool talk) const{
 
 		sum += weightOf(routineDef);
 
-		if(random <= sum){
+		if(random < sum){
 			return routineDef.routine;
 		}
 	}
